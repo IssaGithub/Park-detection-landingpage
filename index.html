@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkGuard AI - Intelligente Parkplatzüberwachung</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span>ParkGuard<span class="highlight">AI</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Funktionen</a></li>
+                <li><a href="#how-it-works">So funktioniert's</a></li>
+                <li><a href="#pricing">Preise</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#login" class="btn btn-ghost" id="loginBtn">Anmelden</a>
+                <a href="#register" class="btn btn-primary" id="registerBtn">Kostenlos testen</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    KI-gestützte Technologie
+                </div>
+                <h1>Automatische Parkplatz&shy;überwachung mit <span class="gradient-text">künstlicher Intelligenz</span></h1>
+                <p class="hero-subtitle">Erkennen Sie Parkverstöße in Echtzeit und automatisieren Sie den gesamten Abschleppvorgang – von der Erkennung bis zur Benachrichtigung des Abschleppdienstes.</p>
+                <div class="hero-cta">
+                    <a href="#order" class="btn btn-primary btn-large">
+                        <span>Jetzt System bestellen</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#demo" class="btn btn-outline btn-large">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <span>Demo ansehen</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Erkennungsrate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">&lt;30s</span>
+                        <span class="stat-label">Reaktionszeit</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Zufriedene Kunden</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <div class="camera-preview">
+                        <div class="camera-header">
+                            <div class="camera-dot red"></div>
+                            <div class="camera-dot yellow"></div>
+                            <div class="camera-dot green"></div>
+                            <span>Live-Überwachung</span>
+                        </div>
+                        <div class="camera-content">
+                            <div class="parking-grid">
+                                <div class="parking-spot occupied">
+                                    <div class="car"></div>
+                                    <span class="spot-label">A1</span>
+                                </div>
+                                <div class="parking-spot empty">
+                                    <span class="spot-label">A2</span>
+                                </div>
+                                <div class="parking-spot violation">
+                                    <div class="car violation-car"></div>
+                                    <span class="spot-label">A3</span>
+                                    <div class="alert-badge">!</div>
+                                </div>
+                                <div class="parking-spot occupied">
+                                    <div class="car"></div>
+                                    <span class="spot-label">A4</span>
+                                </div>
+                                <div class="parking-spot empty">
+                                    <span class="spot-label">B1</span>
+                                </div>
+                                <div class="parking-spot occupied">
+                                    <div class="car"></div>
+                                    <span class="spot-label">B2</span>
+                                </div>
+                                <div class="parking-spot occupied">
+                                    <div class="car"></div>
+                                    <span class="spot-label">B3</span>
+                                </div>
+                                <div class="parking-spot empty">
+                                    <span class="spot-label">B4</span>
+                                </div>
+                            </div>
+                            <div class="detection-overlay">
+                                <div class="detection-box">
+                                    <span class="detection-label">Verstoß erkannt</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-alert">
+                        <div class="card-icon warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-title">Verstoß erkannt</span>
+                            <span class="card-text">Parkplatz A3 - Unberechtigt</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-tow">
+                        <div class="card-icon success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-title">Abschleppdienst</span>
+                            <span class="card-text">Automatisch benachrichtigt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="trusted-by">
+        <div class="container">
+            <p class="trusted-label">Vertraut von führenden Unternehmen</p>
+            <div class="trusted-logos">
+                <div class="logo-item">Immobilien AG</div>
+                <div class="logo-item">Einkaufszentrum Plus</div>
+                <div class="logo-item">Parkhaus GmbH</div>
+                <div class="logo-item">City Mall</div>
+                <div class="logo-item">Gewerbepark Nord</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Funktionen</span>
+                <h2>Alles was Sie für effektive Parkplatzüberwachung brauchen</h2>
+                <p>Unsere KI-gestützte Lösung kombiniert modernste Technologie mit einfacher Bedienung.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <h3>Echtzeit-Erkennung</h3>
+                    <p>Unsere KI erkennt Parkverstöße innerhalb von Sekunden und klassifiziert automatisch den Verstoßtyp.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Automatische Benachrichtigung</h3>
+                    <p>Bei erkanntem Verstoß wird automatisch der Abschleppdienst kontaktiert – ohne manuellen Eingriff.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </div>
+                    <h3>Kennzeichenerkennung</h3>
+                    <p>Automatische Erfassung und Speicherung von Kennzeichen für rechtssichere Dokumentation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                        </svg>
+                    </div>
+                    <h3>Dashboard & Analytics</h3>
+                    <p>Übersichtliches Dashboard mit Statistiken, Auslastung und detaillierten Berichten.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </div>
+                    <h3>Mobile Benachrichtigungen</h3>
+                    <p>Erhalten Sie Push-Benachrichtigungen in Echtzeit auf Ihr Smartphone oder per E-Mail.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>24/7 Überwachung</h3>
+                    <p>Rund um die Uhr aktive Überwachung – auch bei Nacht dank Infrarot-Kameras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">So funktioniert's</span>
+                <h2>In 4 einfachen Schritten zur automatisierten Überwachung</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Kamerasystem bestellen</h3>
+                        <p>Wählen Sie das passende Paket für Ihre Parkplatzgröße und bestellen Sie Ihr System online.</p>
+                    </div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Einfache Installation</h3>
+                        <p>Unser Techniker-Team installiert das System vor Ort und konfiguriert alle Parkplätze.</p>
+                    </div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>KI lernt Ihren Parkplatz</h3>
+                        <p>Die KI analysiert Ihre Parkplatzsituation und lernt berechtigte von unberechtigten Fahrzeugen zu unterscheiden.</p>
+                    </div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/>
+                            <path d="M8.5 8.5v.01"/>
+                            <path d="M16 15.5v.01"/>
+                            <path d="M12 12v.01"/>
+                            <path d="M11 17v.01"/>
+                            <path d="M7 14v.01"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Automatisiert schützen</h3>
+                        <p>Ab sofort werden Verstöße automatisch erkannt und der Abschleppdienst benachrichtigt.</p>
+                    </div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <polyline points="9 12 11 14 15 10"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Preise</span>
+                <h2>Transparente Preise für jede Parkplatzgröße</h2>
+                <p>Wählen Sie das passende Paket für Ihre Anforderungen.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Starter</h3>
+                        <p>Ideal für kleine Parkplätze</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">€</span>
+                        <span class="amount">299</span>
+                        <span class="period">/Monat</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Bis zu 20 Parkplätze
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            2 KI-Kameras inklusive
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Automatische Verstoßerkennung
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            E-Mail-Benachrichtigungen
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Basis-Dashboard
+                        </li>
+                        <li class="inactive">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            Automatischer Abschleppservice
+                        </li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline btn-block">Paket wählen</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Beliebteste Wahl</div>
+                    <div class="pricing-header">
+                        <h3>Professional</h3>
+                        <p>Für mittlere Parkplätze</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">€</span>
+                        <span class="amount">599</span>
+                        <span class="period">/Monat</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Bis zu 50 Parkplätze
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            4 KI-Kameras inklusive
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Automatische Verstoßerkennung
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Push & E-Mail-Benachrichtigungen
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Erweitertes Dashboard & Analytics
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <strong>Automatischer Abschleppservice</strong>
+                        </li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary btn-block">Paket wählen</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <p>Für große Anlagen</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="currency">€</span>
+                        <span class="amount">999</span>
+                        <span class="period">/Monat</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Unbegrenzte Parkplätze
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Unbegrenzte KI-Kameras
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Automatische Verstoßerkennung
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Alle Benachrichtigungsarten
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Premium Dashboard & API
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <strong>Prioritäts-Abschleppservice</strong>
+                        </li>
+                    </ul>
+                    <a href="#order" class="btn btn-outline btn-block">Paket wählen</a>
+                </div>
+            </div>
+            <p class="pricing-note">Alle Preise verstehen sich zzgl. MwSt. Einmalige Installationskosten ab 499€.</p>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+        <div class="container">
+            <div class="order-wrapper">
+                <div class="order-info">
+                    <span class="section-tag">Jetzt bestellen</span>
+                    <h2>Starten Sie mit ParkGuard AI</h2>
+                    <p>Füllen Sie das Formular aus und wir melden uns innerhalb von 24 Stunden bei Ihnen für eine kostenlose Beratung.</p>
+                    <ul class="order-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Kostenlose Erstberatung
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            14 Tage Geld-zurück-Garantie
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Installation innerhalb von 7 Tagen
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Keine versteckten Kosten
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-form-wrapper">
+                    <form id="orderForm" class="order-form">
+                        <div class="form-group">
+                            <label for="companyName">Firmenname *</label>
+                            <input type="text" id="companyName" name="companyName" required placeholder="Ihre Firma GmbH">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Vorname *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="Max">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Nachname *</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="Mustermann">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="max@firma.de">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+49 123 456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="parkingSpots">Anzahl Parkplätze *</label>
+                            <select id="parkingSpots" name="parkingSpots" required>
+                                <option value="">Bitte wählen...</option>
+                                <option value="1-20">1-20 Parkplätze</option>
+                                <option value="21-50">21-50 Parkplätze</option>
+                                <option value="51-100">51-100 Parkplätze</option>
+                                <option value="100+">Mehr als 100 Parkplätze</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="package">Gewünschtes Paket</label>
+                            <select id="package" name="package">
+                                <option value="">Noch nicht sicher</option>
+                                <option value="starter">Starter - 299€/Monat</option>
+                                <option value="professional">Professional - 599€/Monat</option>
+                                <option value="enterprise">Enterprise - 999€/Monat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Nachricht (optional)</label>
+                            <textarea id="message" name="message" rows="3" placeholder="Beschreiben Sie Ihre Anforderungen..."></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">Ich stimme der <a href="#">Datenschutzerklärung</a> zu *</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-large">
+                            <span>Kostenlose Beratung anfordern</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2>Häufig gestellte Fragen</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Wie funktioniert die KI-Erkennung?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Unsere KI nutzt modernste Computer Vision und Deep Learning Technologie, um Fahrzeuge und Kennzeichen zu erkennen. Das System vergleicht erkannte Fahrzeuge mit einer Whitelist berechtigter Fahrzeuge und erkennt so sofort unberechtigte Parker.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Wie schnell wird der Abschleppdienst benachrichtigt?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nach Erkennung eines Verstoßes wird der Abschleppdienst innerhalb von 30 Sekunden automatisch benachrichtigt. Sie können auch eine Wartezeit konfigurieren, bevor der Abschleppdienst alarmiert wird.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Funktioniert das System auch bei Nacht?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ja! Unsere Kameras sind mit Infrarot-Technologie ausgestattet und funktionieren auch bei völliger Dunkelheit zuverlässig. Die Erkennungsrate bleibt bei Tag und Nacht konstant hoch.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Wie hoch ist die Erkennungsrate?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Unser System erreicht eine Erkennungsrate von über 98%. Die KI lernt kontinuierlich dazu und verbessert ihre Genauigkeit mit der Zeit noch weiter.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Ist das System DSGVO-konform?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ja, unser System ist vollständig DSGVO-konform. Alle Daten werden auf deutschen Servern gespeichert und nach den gesetzlichen Löschfristen automatisch entfernt. Wir unterstützen Sie auch bei der korrekten Beschilderung des Parkplatzes.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Kann ich das System selbst installieren?</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Die Installation wird von unseren zertifizierten Technikern durchgeführt, um eine optimale Platzierung und Konfiguration zu gewährleisten. Die Installation ist im Preis inbegriffen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Bereit, Ihren Parkplatz zu schützen?</h2>
+                <p>Starten Sie noch heute mit ParkGuard AI und beenden Sie Parkplatzverstöße für immer.</p>
+                <div class="cta-buttons">
+                    <a href="#order" class="btn btn-white btn-large">
+                        <span>Jetzt starten</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="btn btn-ghost-white btn-large">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span>ParkGuard<span class="highlight">AI</span></span>
+                    </a>
+                    <p>Intelligente Parkplatzüberwachung mit künstlicher Intelligenz. Automatisierte Verstoßerkennung und Abschleppservice.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Produkt</h4>
+                    <ul>
+                        <li><a href="#features">Funktionen</a></li>
+                        <li><a href="#pricing">Preise</a></li>
+                        <li><a href="#how-it-works">So funktioniert's</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Unternehmen</h4>
+                    <ul>
+                        <li><a href="#">Über uns</a></li>
+                        <li><a href="#">Karriere</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Presse</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Rechtliches</h4>
+                    <ul>
+                        <li><a href="#">Datenschutz</a></li>
+                        <li><a href="#">AGB</a></li>
+                        <li><a href="#">Impressum</a></li>
+                        <li><a href="#">Cookie-Einstellungen</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <a href="mailto:info@parkguard-ai.de">info@parkguard-ai.de</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <a href="tel:+4930123456789">+49 30 123 456 789</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Berlin, Deutschland</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ParkGuard AI. Alle Rechte vorbehalten.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Schließen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <h2>Willkommen zurück</h2>
+                <p>Melden Sie sich in Ihrem ParkGuard AI Konto an</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">E-Mail</label>
+                    <input type="email" id="loginEmail" name="email" required placeholder="ihre@email.de">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Passwort</label>
+                    <input type="password" id="loginPassword" name="password" required placeholder="Ihr Passwort">
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember">
+                        <span>Angemeldet bleiben</span>
+                    </label>
+                    <a href="#" class="forgot-link">Passwort vergessen?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Anmelden</button>
+            </form>
+            <div class="modal-footer">
+                <p>Noch kein Konto? <a href="#" id="switchToRegister">Jetzt registrieren</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Schließen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-header">
+                <h2>Konto erstellen</h2>
+                <p>Starten Sie mit ParkGuard AI</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFirstName">Vorname</label>
+                        <input type="text" id="regFirstName" name="firstName" required placeholder="Max">
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">Nachname</label>
+                        <input type="text" id="regLastName" name="lastName" required placeholder="Mustermann">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regCompany">Firma</label>
+                    <input type="text" id="regCompany" name="company" placeholder="Ihre Firma GmbH">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">E-Mail</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="ihre@email.de">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Passwort</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="Mind. 8 Zeichen">
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="regPrivacy" name="privacy" required>
+                    <label for="regPrivacy">Ich stimme den <a href="#">AGB</a> und der <a href="#">Datenschutzerklärung</a> zu</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Konto erstellen</button>
+            </form>
+            <div class="modal-footer">
+                <p>Bereits ein Konto? <a href="#" id="switchToLogin">Jetzt anmelden</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="toast" id="successToast">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+        </div>
+        <div class="toast-content">
+            <span class="toast-title">Erfolgreich!</span>
+            <span class="toast-message">Ihre Anfrage wurde gesendet.</span>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
